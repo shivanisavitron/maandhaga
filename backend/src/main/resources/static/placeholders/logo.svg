@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 90" width="360" height="90" role="img" aria-label="MAANDHAGA logo placeholder">
+  <title>MAANDHAGA logo placeholder</title>
+  <text x="180" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="9" fill="#252525">MAANDHAGA</text>
+  <line x1="120" y1="64" x2="240" y2="64" stroke="#D8C3B0" stroke-width="1.5"/>
+  <text x="180" y="82" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="8" letter-spacing="2.5" fill="#777777" fill-opacity=".8">MAANDHAGA placeholder</text>
+</svg>

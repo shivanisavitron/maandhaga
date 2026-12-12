@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+
+/*
+ * MAANDHAGA design tokens.
+ * Utilities (bg-beige, text-charcoal, ...) read these CSS variables, so the
+ * super-admin theme editor can override them at runtime by setting the same
+ * variables on :root (see Phase 10). Keep names stable.
+ */
+@theme {
+  --color-brand-white: #ffffff;
+  --color-beige: #f5f0e8;
+  --color-nude: #d8c3b0;
+  --color-charcoal: #252525;
+  --color-muted: #777777;
+
+  /* Semantic colours, used only for error / success feedback. */
+  --color-danger: #a4262c;
+  --color-success: #2e6b3f;
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-brand-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Small component layer: one look for buttons, inputs and labels across the storefront.
+ * Only palette tokens are used (white, beige, nude, charcoal, muted; red/green for feedback).
+ */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--color-charcoal);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      opacity 200ms ease;
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background-color: var(--color-charcoal);
+    color: var(--color-brand-white);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-brand-white);
+    color: var(--color-charcoal);
+  }
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-charcoal);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--color-charcoal);
+    color: var(--color-brand-white);
+  }
+  .btn-light {
+    background-color: var(--color-brand-white);
+    color: var(--color-charcoal);
+    border-color: var(--color-brand-white);
+  }
+  .btn-light:hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--color-brand-white);
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-charcoal);
+  }
+  .field-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.9375rem;
+    color: var(--color-charcoal);
+    background-color: var(--color-brand-white);
+    border: 1px solid var(--color-nude);
+    border-radius: 0;
+    transition: border-color 200ms ease;
+  }
+  .field-input:hover {
+    border-color: var(--color-muted);
+  }
+  .field-input:focus-visible {
+    border-color: var(--color-charcoal);
+    outline-offset: 0;
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+  .field-error {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-danger);
+  }
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+  .skeleton {
+    background-color: var(--color-beige);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes skeleton-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  .cms-body {
+    line-height: 1.8;
+    color: var(--color-charcoal);
+  }
+  .cms-body h1,
+  .cms-body h2,
+  .cms-body h3 {
+    font-family: var(--font-serif);
+    margin: 2rem 0 0.75rem;
+    line-height: 1.2;
+  }
+  .cms-body h2 {
+    font-size: 1.75rem;
+  }
+  .cms-body h3 {
+    font-size: 1.375rem;
+  }
+  .cms-body p,
+  .cms-body ul,
+  .cms-body ol,
+  .cms-body table {
+    margin: 0 0 1rem;
+  }
+  .cms-body ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .cms-body ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .cms-body a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cms-body table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .cms-body th,
+  .cms-body td {
+    border: 1px solid var(--color-nude);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .cms-body img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer utilities {
+  .drawer-in-right {
+    animation: drawer-in-right 240ms ease-out;
+  }
+  .drawer-in-left {
+    animation: drawer-in-left 240ms ease-out;
+  }
+  @keyframes drawer-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes drawer-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}

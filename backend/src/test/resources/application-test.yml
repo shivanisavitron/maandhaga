@@ -1,0 +1,16 @@
+# Integration tests run against the docker-compose PostgreSQL (host port 5433), in a dedicated database.
+# Flyway is cleaned and re-migrated at the start of every test JVM (see TestFlywayConfig).
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5433/maandhaga_test}
+  flyway:
+    clean-disabled: false
+  mail:
+    host: localhost
+    port: 3025   # nothing listens; MailService must never throw into request flow
+
+maandhaga:
+  mail:
+    enabled: false
+  jwt:
+    secret: ${JWT_SECRET:test-only-jwt-secret-0123456789-abcdefghijklmnop}

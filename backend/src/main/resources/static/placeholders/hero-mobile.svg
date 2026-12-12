@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" width="750" height="1000" role="img" aria-label="Mobile hero banner placeholder">
+  <title>Mobile hero banner placeholder</title>
+  <rect width="750" height="1000" fill="#F5F0E8"/>
+  <rect x="36" y="36" width="678" height="928" fill="none" stroke="#D8C3B0" stroke-width="1"/>
+  <text x="375" y="170" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="5.52" fill="#252525" fill-opacity=".85">HERO BANNER</text>
+  <text x="375" y="220" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#777777">Mobile version</text>
+  <g transform="translate(165.0 280) scale(2.1)"><path d="M76 18 Q100 34 124 18 L150 40 L142 70 L128 96 L190 280 L10 280 L72 96 L58 70 L50 40 Z" fill="#D8C3B0" stroke="#252525" stroke-width="1.2"/><path d="M72 96 Q100 108 128 96" fill="none" stroke="#252525" stroke-width="1"/><path d="M40 250 Q100 262 160 250" fill="none" stroke="#252525" stroke-width="1" stroke-opacity=".5"/></g>
+  <text x="375" y="940" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="3" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>

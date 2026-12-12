@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="PROMO BANNER banner placeholder">
+  <title>PROMO BANNER banner placeholder</title>
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+  <rect width="1200" height="500" fill="#F5F0E8" fill-opacity="1"/>
+  <rect x="30" y="30" width="1140" height="440" fill="none" stroke="#D8C3B0" stroke-width="1"/>
+  <g transform="translate(802.7 50.0) scale(1.333)"><path d="M76 20 Q100 34 124 20 L148 40 L142 92 L58 92 L52 40 Z" fill="#D8C3B0" stroke="#252525" stroke-width="1.2"/><path d="M62 112 L138 112 L172 292 L108 292 L100 162 L92 292 L28 292 Z" fill="#D8C3B0" fill-opacity=".7" stroke="#252525" stroke-width="1.2"/></g>
+  <text x="96" y="230" font-family="Georgia, 'Times New Roman', serif" font-size="43" letter-spacing="6" fill="#252525">PROMO BANNER</text>
+  <text x="96" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#777777">Replace from Admin &gt; Banners</text>
+  <text x="600" y="455" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="2" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>

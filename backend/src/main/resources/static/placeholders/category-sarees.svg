@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="SAREES category placeholder">
+  <title>SAREES category placeholder</title>
+  <rect width="600" height="800" fill="#FFFFFF"/>
+  <rect width="600" height="800" fill="#F5F0E8" fill-opacity="1"/>
+  <rect x="30" y="30" width="540" height="740" fill="none" stroke="#D8C3B0" stroke-width="1" stroke-opacity=".8"/>
+  <g transform="translate(150.7 112.0) scale(1.493)" fill-opacity="0.9">
+    <path d="M78 20 Q100 36 122 20 L136 44 L130 100 L160 284 L40 284 L70 100 L64 44 Z" fill="#D8C3B0" stroke="#252525" stroke-width="1.2"/><path d="M64 44 Q120 120 160 96 L150 284" fill="none" stroke="#252525" stroke-width="1.2"/><path d="M80 150 L74 284 M96 150 L92 284 M112 150 L110 284 M128 150 L128 284" stroke="#252525" stroke-width="1" stroke-opacity=".5"/>
+  </g>
+  <text x="300" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="3" fill="#252525" fill-opacity=".85">SAREES</text>
+  <text x="300" y="776.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="2.34" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>

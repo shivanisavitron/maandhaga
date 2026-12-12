@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="COLLECTION THREE placeholder">
+  <title>COLLECTION THREE placeholder</title>
+  <rect width="800" height="1000" fill="#FFFFFF"/>
+  <rect width="800" height="1000" fill="#FFFFFF" fill-opacity="1"/>
+  <rect x="40" y="40" width="720" height="920" fill="none" stroke="#D8C3B0" stroke-width="1" stroke-opacity=".8"/>
+  <g transform="translate(213.3 140.0) scale(1.867)" fill-opacity="0.9">
+    <path d="M76 20 Q100 34 124 20 L148 40 L142 92 L58 92 L52 40 Z" fill="#D8C3B0" stroke="#252525" stroke-width="1.2"/><path d="M62 112 L138 112 L172 292 L108 292 L100 162 L92 292 L28 292 Z" fill="#D8C3B0" fill-opacity=".7" stroke="#252525" stroke-width="1.2"/>
+  </g>
+  <text x="400" y="800" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="4.08" fill="#252525" fill-opacity=".85">COLLECTION THREE</text>
+  <text x="400" y="967.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="3.2399999999999998" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>

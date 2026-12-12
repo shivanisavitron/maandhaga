@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="CO-ORD SETS category placeholder">
+  <title>CO-ORD SETS category placeholder</title>
+  <rect width="600" height="800" fill="#FFFFFF"/>
+  <rect width="600" height="800" fill="#D8C3B0" fill-opacity="0.4"/>
+  <rect x="30" y="30" width="540" height="740" fill="none" stroke="#D8C3B0" stroke-width="1" stroke-opacity=".8"/>
+  <g transform="translate(150.7 112.0) scale(1.493)" fill-opacity="0.9">
+    <path d="M76 20 Q100 34 124 20 L148 40 L142 92 L58 92 L52 40 Z" fill="#FFFFFF" stroke="#252525" stroke-width="1.2"/><path d="M62 112 L138 112 L172 292 L108 292 L100 162 L92 292 L28 292 Z" fill="#FFFFFF" fill-opacity=".7" stroke="#252525" stroke-width="1.2"/>
+  </g>
+  <text x="300" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="3" fill="#252525" fill-opacity=".85">CO-ORD SETS</text>
+  <text x="300" y="776.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="2.34" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="HERO BANNER ONE banner placeholder">
+  <title>HERO BANNER ONE banner placeholder</title>
+  <rect width="1600" height="700" fill="#FFFFFF"/>
+  <rect width="1600" height="700" fill="#F5F0E8" fill-opacity="1"/>
+  <rect x="42" y="42" width="1516" height="616" fill="none" stroke="#D8C3B0" stroke-width="1"/>
+  <g transform="translate(1061.3 70.0) scale(1.867)"><path d="M76 18 Q100 34 124 18 L150 40 L142 70 L128 96 L190 280 L10 280 L72 96 L58 70 L50 40 Z" fill="#D8C3B0" stroke="#252525" stroke-width="1.2"/><path d="M72 96 Q100 108 128 96" fill="none" stroke="#252525" stroke-width="1"/><path d="M40 250 Q100 262 160 250" fill="none" stroke="#252525" stroke-width="1" stroke-opacity=".5"/></g>
+  <text x="128" y="322" font-family="Georgia, 'Times New Roman', serif" font-size="60" letter-spacing="8.4" fill="#252525">HERO BANNER ONE</text>
+  <text x="128" y="406" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#777777">Replace from Admin &gt; Banners</text>
+  <text x="800" y="637" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="2.8000000000000003" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>

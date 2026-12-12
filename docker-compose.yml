@@ -1,0 +1,37 @@
+services:
+  # PostgreSQL 16 for local development and tests (production uses Supabase Postgres).
+  # Host port 5433 (not 5432) so it never collides with another local Postgres or a Supabase CLI stack.
+  # Databases: maandhaga (dev), maandhaga_test (tests), maandhaga_run (live checks); see docker/postgres/init.
+  postgres:
+    image: postgres:16
+    container_name: maandhaga-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-maandhaga}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-maandhaga}
+      TZ: Asia/Kolkata
+      PGTZ: Asia/Kolkata
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - maandhaga-postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Local SMTP sink for development: catches all outgoing mail.
+  # SMTP on :1025, web inbox on http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: maandhaga-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  maandhaga-postgres-data:

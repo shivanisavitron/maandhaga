@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="ACCESSORIES &amp; JEWELLERY category placeholder">
+  <title>ACCESSORIES &amp; JEWELLERY category placeholder</title>
+  <rect width="600" height="800" fill="#FFFFFF"/>
+  <rect width="600" height="800" fill="#D8C3B0" fill-opacity="0.4"/>
+  <rect x="30" y="30" width="540" height="740" fill="none" stroke="#D8C3B0" stroke-width="1" stroke-opacity=".8"/>
+  <g transform="translate(150.7 112.0) scale(1.493)" fill-opacity="0.9">
+    <path d="M34 40 Q100 230 166 40" fill="none" stroke="#252525" stroke-width="2"/><circle cx="100" cy="150" r="14" fill="#FFFFFF" stroke="#252525" stroke-width="1.5"/><circle cx="60" cy="236" r="9" fill="#FFFFFF" stroke="#252525" stroke-width="1.5"/><path d="M60 245 L60 270" stroke="#252525" stroke-width="1.5"/><circle cx="60" cy="278" r="6" fill="#FFFFFF" stroke="#252525" stroke-width="1.5"/><circle cx="140" cy="236" r="9" fill="#FFFFFF" stroke="#252525" stroke-width="1.5"/><path d="M140 245 L140 270" stroke="#252525" stroke-width="1.5"/><circle cx="140" cy="278" r="6" fill="#FFFFFF" stroke="#252525" stroke-width="1.5"/>
+  </g>
+  <text x="300" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="3" fill="#252525" fill-opacity=".85">ACCESSORIES &amp; JEWELLERY</text>
+  <text x="300" y="776.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="2.34" fill="#777777" fill-opacity=".75">MAANDHAGA placeholder</text>
+</svg>
