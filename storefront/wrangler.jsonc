@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maandhaga-storefront",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*", "/placeholders/*"]
+  },
+  "vars": {
+    // Public hostname of the backend (Cloudflare Tunnel -> http://localhost:8080 on the server).
+    "API_ORIGIN": "https://maandhaga-api.yashx.cloud"
+  }
+}

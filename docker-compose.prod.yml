@@ -1,0 +1,36 @@
+# Production-style stack: backend (Supabase DB) + storefront + admin. No Postgres, no mail sink.
+# Run: docker compose -f docker-compose.prod.yml up -d --build
+services:
+  backend:
+    build: ./backend
+    container_name: maandhaga-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CORS_ALLOWED_ORIGINS: https://maandhaga.yashx.cloud
+      APP_BASE_URL: https://maandhaga.yashx.cloud
+      API_PUBLIC_URL: https://maandhaga.yashx.cloud
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - maandhaga-uploads:/data/uploads
+    ports:
+      - "8080:8080"
+
+  storefront:
+    build: { context: ., dockerfile: docker/web/Dockerfile, args: { APP: storefront } }
+    container_name: maandhaga-storefront
+    restart: unless-stopped
+    depends_on: [backend]
+    ports:
+      - "5175:80"
+
+  admin:
+    build: { context: ., dockerfile: docker/web/Dockerfile, args: { APP: admin } }
+    container_name: maandhaga-admin
+    restart: unless-stopped
+    depends_on: [backend]
+    ports:
+      - "5174:80"
+
+volumes:
+  maandhaga-uploads:
