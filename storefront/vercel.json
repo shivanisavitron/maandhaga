@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "node scripts/sync-placeholders.mjs && npx tsc -b && npx vite build --mode mock",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/((?!assets/|placeholders/|mockServiceWorker\\.js|favicon).*)", "destination": "/index.html" }]
+}
