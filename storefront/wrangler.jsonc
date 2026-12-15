@@ -3,11 +3,14 @@
   "name": "maandhaga-storefront",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Demo mode: the API runs in the browser (msw mock, sample data). wrangler runs this before every deploy.
+  // For the real backend use `npm run build` here instead and see "Cloudflare deployment" in the README.
+  "build": { "command": "npm run build:mock" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/media/*", "/placeholders/*"]
+    "run_worker_first": ["/api/*", "/media/*"]
   },
   "vars": {
     // Public hostname of the backend (Cloudflare Tunnel -> http://localhost:8080 on the server).

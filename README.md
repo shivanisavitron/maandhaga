@@ -114,6 +114,12 @@ The browser only talks to the Worker's origin, so there is no CORS and cookies s
 | `storefront/worker/index.js`, `admin/worker/index.js` | Forwards `/api`, `/media`, `/placeholders` to `API_ORIGIN`, serves everything else as static files |
 | `backend/Dockerfile`, `docker-compose.prod.yml` | Backend (and optional nginx frontends) in Docker, no local Postgres or mail container |
 
+### Demo mode (everything on Workers, no backend)
+
+`storefront/wrangler.jsonc` and `admin/wrangler.jsonc` currently use `"build": { "command": "npm run build:mock" }`. In this mode the API runs inside the browser (msw mock with sample data), so the site works with only the Workers: no backend, tunnel, database or environment variables. Nothing is saved: no real accounts, orders or admin changes.
+
+To use the real backend instead, remove the `build` block from both `wrangler.jsonc` files (the dashboard build command `npm ci && npm run build` then builds the real-API version) and follow steps 1 to 4 below.
+
 ### 1. Run the backend in Docker (server)
 
 1. Fill in `.env` with the Supabase connection (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`), `JWT_SECRET` and the other values from `.env.example`.

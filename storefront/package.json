@@ -13,8 +13,9 @@
     "test:watch": "vitest",
     "format": "prettier --write src",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy",
-    "cf:dev": "npm run build && wrangler dev"
+    "deploy": "wrangler deploy",
+    "cf:dev": "wrangler dev",
+    "build:mock": "node scripts/sync-placeholders.mjs && tsc -b && vite build --mode mock"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.7",
