@@ -87,8 +87,8 @@ public final class SiteSettingKeys {
         d.put(INVENTORY_LOW_STOCK_THRESHOLD, "5");
         d.put(BRAND_NAME, "MAANDHAGA");
         d.put(BRAND_TAGLINE, "Elegance Woven in Tradition.");
-        d.put(BRAND_LOGO_URL, "/placeholders/logo.svg");
-        d.put(BRAND_FAVICON_URL, "/placeholders/favicon.svg");
+        d.put(BRAND_LOGO_URL, "/placeholders/logo.png");
+        d.put(BRAND_FAVICON_URL, "/placeholders/favicon.png");
         d.put(THEME_COLORS,
                 "{\"white\":\"#FFFFFF\",\"beige\":\"#F5F0E8\",\"nude\":\"#D8C3B0\",\"charcoal\":\"#252525\",\"muted\":\"#777777\"}");
         d.put(ANNOUNCEMENT_TEXT, "Free shipping on orders above ₹1,999");

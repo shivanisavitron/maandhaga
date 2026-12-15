@@ -13,7 +13,7 @@ const target = join(appRoot, 'public', 'placeholders')
 
 if (existsSync(source)) {
   mkdirSync(target, { recursive: true })
-  const files = readdirSync(source).filter((f) => f.endsWith('.svg'))
+  const files = readdirSync(source).filter((f) => /\.(svg|jpe?g|png|webp)$/i.test(f))
   for (const f of files) copyFileSync(join(source, f), join(target, f))
   console.log(`[sync-placeholders] copied ${files.length} placeholder SVGs to public/placeholders`)
 } else {

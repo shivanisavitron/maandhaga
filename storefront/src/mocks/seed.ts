@@ -105,7 +105,7 @@ export function seedDb(now = Date.now()): DbState {
   place(
     [
       { variantId: variantOf(7, 'M', 'Peach'), quantity: 1 },
-      { variantId: variantOf(24, 'FREE', 'Maroon'), quantity: 1 },
+      { variantId: variantOf(24, 'FREE', 'Black'), quantity: 1 },
     ],
     40 * 60_000,
     60331,

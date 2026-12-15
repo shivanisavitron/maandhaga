@@ -11,7 +11,7 @@ import { HomeSectionView } from '../components/HomeSections'
 function HomeSkeleton() {
   return (
     <div role="status" aria-label="Loading home page">
-      <Skeleton className="h-[28rem] w-full lg:h-[38rem]" />
+      <Skeleton className="h-56 w-full sm:h-64 lg:h-[22rem]" />
       <div className="container-page py-16">
         <Skeleton className="mb-10 h-9 w-64" />
         <ProductGridSkeleton count={4} />

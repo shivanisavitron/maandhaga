@@ -119,7 +119,7 @@ function seedCatalog(db: Db, now: number): void {
       id: c.id,
       name: c.name,
       slug: c.slug,
-      imageUrl: `/placeholders/category-${c.slug}.svg`,
+      imageUrl: `/placeholders/category-${c.slug}.jpg`,
       description: c.description,
       sortOrder: c.id * 10,
       active: true,
@@ -199,10 +199,11 @@ function seedCatalog(db: Db, now: number): void {
     ...HERO_BANNERS.flatMap((b) => [b.imageUrl, b.mobileImageUrl]),
     ...FESTIVE_BANNERS.map((b) => b.imageUrl),
     ...PROMO_BANNERS.map((b) => b.imageUrl),
-    '/placeholders/logo.svg',
+    '/placeholders/logo.png',
     ...COLLECTIONS.map((c) => c.imageUrl),
     ...TESTIMONIALS.map((t) => t.avatarUrl),
-    ...Array.from({ length: 12 }, (_, i) => `/placeholders/product-${i + 1}.svg`),
+    ...Array.from({ length: 11 }, (_, i) => `/placeholders/product-${i + 1}.svg`),
+    '/placeholders/look-1.jpg',
   ].filter((u, i, all): u is string => Boolean(u) && all.indexOf(u) === i)
   mediaUrls.forEach((url, i) => {
     const file = url.split('/').pop() ?? 'image.svg'
@@ -211,11 +212,11 @@ function seedCatalog(db: Db, now: number): void {
       url,
       storage: 'LOCAL',
       originalFilename: file,
-      contentType: 'image/svg+xml',
+      contentType: file.endsWith('.jpg') ? 'image/jpeg' : 'image/svg+xml',
       sizeBytes: 1800 + ((i * 397) % 2600),
       width: url.includes('hero') ? 1600 : 800,
       height: url.includes('hero') ? 800 : 1000,
-      altText: file.replace(/\.svg$/, '').replace(/[-_]/g, ' '),
+      altText: file.replace(/\.(svg|jpg)$/, '').replace(/[-_]/g, ' '),
       createdAt: iso(now - (60 - i) * DAY),
     })
   })
@@ -604,12 +605,12 @@ function seedCms(db: Db, now: number): void {
     db.banners.push({ ...b, id: nextId(db, 'banner'), sortOrder, active: true, createdAt: stamp(90), updatedAt: stamp(10), ...extra })
   HERO_BANNERS.forEach((b, i) => banner(b, i * 10))
   banner(
-    { id: 0, placement: 'HERO', title: 'Monsoon Cottons', subtitle: 'Light, quick-dry cottons for the rains.', cta1Label: 'Shop Now', cta1Url: '/shop', imageUrl: '/placeholders/hero-2.svg', mobileImageUrl: '/placeholders/hero-mobile.svg', textPosition: 'RIGHT' },
+    { id: 0, placement: 'HERO', title: 'Monsoon Cottons', subtitle: 'Light, quick-dry cottons for the rains.', cta1Label: 'Shop Now', cta1Url: '/shop', imageUrl: '/placeholders/hero-2.jpg', mobileImageUrl: '/placeholders/hero-mobile.jpg', textPosition: 'RIGHT' },
     20,
     { active: false },
   )
   banner(
-    { id: 0, placement: 'HERO', title: 'Wedding Season Preview', subtitle: 'Opens soon: silks, zari and statement sets.', cta1Label: 'Explore Collection', cta1Url: '/shop?category=festive-collection', imageUrl: '/placeholders/hero-1.svg', mobileImageUrl: '/placeholders/hero-mobile.svg', textPosition: 'CENTER' },
+    { id: 0, placement: 'HERO', title: 'Wedding Season Preview', subtitle: 'Opens soon: silks, zari and statement sets.', cta1Label: 'Explore Collection', cta1Url: '/shop?category=festive-collection', imageUrl: '/placeholders/hero-1.jpg', mobileImageUrl: '/placeholders/hero-mobile.jpg', textPosition: 'CENTER' },
     30,
     { startsAt: iso(now + 12 * DAY), endsAt: iso(now + 60 * DAY) },
   )
@@ -679,7 +680,6 @@ function seedCms(db: Db, now: number): void {
     ['Best Sellers', '/shop?sort=popular'],
     ['Dresses', '/shop?category=dresses'],
     ['Co-ord Sets', '/shop?category=co-ord-sets'],
-    ['Accessories', '/shop?category=accessories-jewellery'],
   ])
   menu('FOOTER_HELP', [
     ['Shipping Policy', '/pages/shipping-policy'],

@@ -92,7 +92,7 @@ export function categoryNodes(): CategoryNode[] {
     id: c.id,
     name: c.name,
     slug: c.slug,
-    imageUrl: `/placeholders/category-${c.slug}.svg`,
+    imageUrl: `/placeholders/category-${c.slug}.jpg`,
     description: c.description,
     sortOrder: (i + 1) * 10,
     active: true,

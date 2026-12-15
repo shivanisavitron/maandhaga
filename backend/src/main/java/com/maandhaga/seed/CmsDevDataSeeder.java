@@ -61,16 +61,16 @@ public class CmsDevDataSeeder implements ApplicationRunner {
 
     private static final List<BannerSeed> BANNERS = List.of(
             new BannerSeed(BannerPlacement.HERO, HEADLINE, SUBHEADING, "Shop Now", "/shop", "Explore Collection",
-                    "/shop?sort=newest", "/placeholders/hero-1.svg", "/placeholders/hero-mobile.svg",
+                    "/shop?sort=newest", "/placeholders/hero-1.jpg", "/placeholders/hero-mobile.jpg",
                     TextPosition.LEFT),
             new BannerSeed(BannerPlacement.HERO, "Everyday Elegance",
                     "Soft cottons and easy silhouettes for the days that matter.", "Shop Now",
                     "/shop?category=everyday-ethnic-wear", "Explore Collection", "/shop?category=kurtis",
-                    "/placeholders/hero-2.svg", "/placeholders/hero-mobile.svg", TextPosition.RIGHT),
+                    "/placeholders/hero-2.jpg", "/placeholders/hero-mobile.jpg", TextPosition.RIGHT),
             new BannerSeed(BannerPlacement.FESTIVE, "The Festive Edit",
                     "Zari, silk and statement pieces for every celebration.", "Shop Now",
                     "/shop?category=festive-collection", "Explore Collection", "/shop?sort=newest",
-                    "/placeholders/festive.svg", "/placeholders/hero-mobile.svg", TextPosition.CENTER));
+                    "/placeholders/festive.jpg", "/placeholders/hero-mobile.jpg", TextPosition.CENTER));
 
     private static final List<TestimonialSeed> TESTIMONIALS = List.of(
             new TestimonialSeed("Ananya Sharma", "Jaipur",
@@ -94,14 +94,14 @@ public class CmsDevDataSeeder implements ApplicationRunner {
 
     private static final List<CollectionSeed> COLLECTIONS = List.of(
             new CollectionSeed("the-festive-edit", "The Festive Edit",
-                    "Zari, silk and embroidery for weddings and celebrations.", "/placeholders/collection-1.svg",
+                    "Zari, silk and embroidery for weddings and celebrations.", "/placeholders/collection-1.jpg",
                     Product::isFestive),
             new CollectionSeed("everyday-essentials", "Everyday Essentials",
-                    "Comfortable cotton kurtis and suits for daily wear.", "/placeholders/collection-2.svg",
+                    "Comfortable cotton kurtis and suits for daily wear.", "/placeholders/collection-2.jpg",
                     p -> p.getCategory() != null && ("everyday-ethnic-wear".equals(p.getCategory().getSlug())
                             || "kurtis".equals(p.getCategory().getSlug()))),
             new CollectionSeed("new-this-season", "New This Season",
-                    "The latest arrivals, freshly curated.", "/placeholders/collection-3.svg",
+                    "The latest arrivals, freshly curated.", "/placeholders/collection-3.jpg",
                     Product::isNewArrival));
 
     private final BannerRepository bannerRepository;

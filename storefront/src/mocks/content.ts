@@ -9,7 +9,7 @@ const link = (label: string, url: string, openInNewTab = false): MenuLink => ({ 
 
 export function siteConfig(): SiteConfig {
   return {
-    brand: { name: 'MAANDHAGA', tagline: 'Elegance Woven in Tradition.', logoUrl: '/placeholders/logo.svg', faviconUrl: '/placeholders/favicon.svg' },
+    brand: { name: 'MAANDHAGA', tagline: 'Elegance Woven in Tradition.', logoUrl: '/placeholders/logo.png', faviconUrl: '/placeholders/favicon.png' },
     theme: { colors: { white: '#FFFFFF', beige: '#F5F0E8', nude: '#D8C3B0', charcoal: '#252525', muted: '#777777' } },
     announcement: { enabled: true, text: 'Free shipping on orders above ₹1,999', link: '/shop' },
     menus: {
@@ -27,7 +27,6 @@ export function siteConfig(): SiteConfig {
         link('Best Sellers', '/shop?sort=popular'),
         link('Dresses', '/shop?category=dresses'),
         link('Co-ord Sets', '/shop?category=co-ord-sets'),
-        link('Accessories', '/shop?category=accessories-jewellery'),
       ],
       FOOTER_HELP: [
         link('Shipping Policy', '/pages/shipping-policy'),

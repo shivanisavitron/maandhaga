@@ -270,10 +270,10 @@ Columns marked UK are unique, `FK` references the named table, `CHECK` lists the
 Roles; sizes XS, S, M, L, XL, XXL, 3XL, FREE; 21 common colours; all `site_settings` keys of PLAN section 4 with
 their defaults (including `social.*` left empty so no icon is shown until the owner fills them in); the seven
 `homepage_sections`; header and footer `menu_items` (links point at `/shop`, `/shop?category=<slug>`, `/pages/<slug>`);
-the six `cms_pages` with text that starts with **PLACEHOLDER CONTENT** (it is not legal text); and the eight top-level
+the six `cms_pages` with text that starts with **PLACEHOLDER CONTENT** (it is not legal text); and the top-level
 categories (Kurtis, Ethnic Suits, Dresses, Co-ord Sets, Sarees, Festive Collection, Everyday Ethnic Wear,
-Accessories & Jewellery, slugs `kurtis`, `ethnic-suits`, `dresses`, `co-ord-sets`, `sarees`, `festive-collection`,
-`everyday-ethnic-wear`, `accessories-jewellery`, `image_url` NULL until images are uploaded). Sample products,
+slugs `kurtis`, `ethnic-suits`, `dresses`, `co-ord-sets`, `sarees`, `festive-collection`,
+`everyday-ethnic-wear`, `image_url` NULL until images are uploaded; V10 also seeded "Accessories & Jewellery", which `V810` removes again). Sample products,
 banners and testimonials are not seeded (dev seeders).
 
 ## Site settings
