@@ -107,14 +107,14 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-nude/60 bg-brand-white">
-      <div className="container-page flex h-16 items-center gap-2 lg:h-20 lg:gap-8">
+      <div className="container-page flex h-20 items-center gap-2 lg:h-28 lg:gap-8">
         <button type="button" className={cn(iconButton, 'lg:hidden')} aria-label="Open menu" onClick={() => setMenuOpen(true)}>
           <MenuIcon />
         </button>
 
         <Link to="/" className="flex shrink-0 items-center" aria-label={`${config.brand.name} home`}>
           {logo ? (
-            <img src={logo} alt={config.brand.name} width={160} height={40} className="h-8 w-auto lg:h-10" />
+            <img src={logo} alt={config.brand.name} width={80} height={102} className="h-16 w-auto lg:h-24" />
           ) : (
             <span className="font-serif text-2xl tracking-[0.3em] text-charcoal lg:text-3xl">{config.brand.name}</span>
           )}

@@ -53,7 +53,8 @@ export function SidebarNav({ collapsed = false, items = allNavItems, onNavigate 
 export function SidebarBrand({ collapsed = false }: { collapsed?: boolean }) {
   return (
     <div className={clsx('flex h-16 shrink-0 items-center border-b border-nude/50 px-5', collapsed && 'justify-center px-0')}>
-      <span className="font-serif text-xl tracking-[0.3em] text-charcoal">{collapsed ? 'M' : 'MAANDHAGA'}</span>
+      <img src="/favicon.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+      {collapsed ? null : <span className="ml-3 font-serif text-xl tracking-[0.3em] text-charcoal">MAANDHAGA</span>}
     </div>
   )
 }

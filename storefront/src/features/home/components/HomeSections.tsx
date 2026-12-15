@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CategoryCard } from '../../../components/common/CategoryCard'
+import { ChevronIcon } from '../../../components/common/icons'
 import { StarRating } from '../../../components/common/StarRating'
 import { NewsletterForm } from '../../../components/common/NewsletterForm'
 import { ProductGrid } from '../../../components/common/ProductGrid'
@@ -42,20 +42,41 @@ function asArray<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : []
 }
 
+/** Compact, horizontally scrolling strip of rounded photo tiles with the category name on a gradient (shown right under the hero). */
 function CategoriesSection({ section }: { section: HomeSection }) {
   const categories = asArray<CategoryNode>(section.data)
+  const listRef = useRef<HTMLUListElement>(null)
   if (categories.length === 0) return null
+  const scrollNext = () => listRef.current?.scrollBy({ left: listRef.current.clientWidth * 0.8, behavior: 'smooth' })
   return (
-    <Section section={section}>
-      <SectionHeading id={`home-${section.key}`} title={section.title} subtitle={section.subtitle} action={{ label: 'View all', to: '/shop' }} />
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
-        {categories.map((c) => (
-          <li key={c.id}>
-            <CategoryCard category={c} />
-          </li>
-        ))}
-      </ul>
-    </Section>
+    <section aria-labelledby={`home-${section.key}`} className="relative py-6 lg:py-8">
+      <div className="container-page relative">
+        <h2 id={`home-${section.key}`} className="sr-only">
+          {section.title || 'Shop by category'}
+        </h2>
+        <ul ref={listRef} className="flex snap-x gap-3 overflow-x-auto pb-1 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden">
+          {categories.map((c) => {
+            const image = mediaUrl(c.imageUrl)
+            return (
+              <li key={c.id} className="w-[7.5rem] shrink-0 snap-start sm:w-40 lg:w-44">
+                <Link to={`/shop?category=${encodeURIComponent(c.slug)}`} className="group relative block aspect-[3/4] overflow-hidden rounded-xl bg-beige">
+                  {image ? <img src={image} alt="" width={480} height={640} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" /> : null}
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2 pb-2 pt-8 text-center text-sm font-medium text-white sm:text-base">{c.name}</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+        <button
+          type="button"
+          aria-label="Scroll categories"
+          onClick={scrollNext}
+          className="absolute right-0 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-white text-charcoal shadow-md lg:flex"
+        >
+          <ChevronIcon direction="right" />
+        </button>
+      </div>
+    </section>
   )
 }
 

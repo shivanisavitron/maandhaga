@@ -43,11 +43,11 @@ beforeEach(() => {
 })
 
 describe('mock API: catalogue and content', () => {
-  it('serves 24 products over the 8 categories with the real envelope', async () => {
+  it('serves 24 products over the 7 categories with the real envelope', async () => {
     const cats = await api('GET', '/categories')
     expect(cats.body.success).toBe(true)
     expect(cats.body.error).toBeNull()
-    expect(cats.body.data).toHaveLength(8)
+    expect(cats.body.data).toHaveLength(7)
     const all = await api('GET', '/products?limit=100')
     expect(all.body.data.totalItems).toBe(24)
     expect(all.body.data.items[0]).toMatchObject({ slug: expect.any(String), price: expect.any(Number), imageUrl: expect.stringMatching(/^\/placeholders\//) })

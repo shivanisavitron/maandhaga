@@ -53,7 +53,6 @@ export const CATEGORIES: SeedCategory[] = [
   { id: 5, name: 'Sarees', slug: 'sarees', code: 'SAR', description: 'Handloom, silk and cotton sarees with blouse pieces.' },
   { id: 6, name: 'Festive Collection', slug: 'festive-collection', code: 'FES', description: 'Zari, velvet and sequin pieces for celebrations.' },
   { id: 7, name: 'Everyday Ethnic Wear', slug: 'everyday-ethnic-wear', code: 'EVD', description: 'Soft, easy-care ethnic wear for every day.' },
-  { id: 8, name: 'Accessories & Jewellery', slug: 'accessories-jewellery', code: 'ACC', description: 'Jhumkas, necklaces and bags to finish the look.' },
 ]
 
 export const SIZES: SizeOption[] = [
@@ -113,34 +112,33 @@ interface SeedProduct {
 
 const MACHINE = 'Machine wash cold with similar colours. Do not bleach. Dry in shade. Iron on low heat.'
 const HAND = 'Dry clean or gentle hand wash in cold water. Do not wring. Dry in shade. Steam iron on low heat.'
-const JEWEL = 'Keep dry and away from perfume. Store in the pouch provided. Wipe with a soft cloth.'
 
-// Order = id (1..24). Three per category.
+// Order = id (1..24). Three per category, six sarees.
 const SEEDS: SeedProduct[] = [
-  { name: 'Jaipur Block Print Cotton Kurti', cat: 1, mrp: 1499, sale: 999, colors: [10, 15, 7], sizes: 'XS-XXL', img: [1, 2], fabric: 'Pure cotton', care: MACHINE, sold: 142, featured: true, desc: 'A breezy straight kurti hand block printed by artisans in Jaipur, with a relaxed fit and side slits for easy movement.' },
-  { name: 'Chikankari Straight Kurti', cat: 1, mrp: 2199, sale: 1699, colors: [5, 8, 14], sizes: 'S-XXL', img: [3, 1], fabric: 'Cotton mulmul', care: HAND, sold: 98, isNew: true, desc: 'Delicate Lucknowi chikankari embroidery on soft mulmul. Light enough for summer afternoons, polished enough for lunch dates.' },
-  { name: 'Anarkali Flared Kurti with Embroidery', cat: 1, mrp: 2999, sale: 2299, colors: [1, 2], sizes: 'S-XXL', img: [2, 3], fabric: 'Rayon blend', care: HAND, sold: 76, featured: true, desc: 'A flowing anarkali silhouette with tonal thread embroidery at the yoke and a graceful flare from the waist.' },
-  { name: 'Banarasi Silk Salwar Suit Set', cat: 2, mrp: 5499, sale: 4299, colors: [3, 1], sizes: 'S-XL', img: [4, 5], fabric: 'Banarasi silk blend', care: HAND, sold: 54, festive: true, desc: 'A three-piece suit in woven Banarasi silk blend with a contrast dupatta, made for weddings and family functions.' },
-  { name: 'Cotton Palazzo Suit Set', cat: 2, mrp: 2799, sale: 1999, colors: [4, 11, 9], sizes: 'XS-XXL', img: [5, 4], fabric: 'Cotton', care: MACHINE, sold: 88, isNew: true, desc: 'Printed kurta, wide-leg palazzo and a soft cotton dupatta. An easy set you can wear all day.' },
-  { name: 'Georgette Straight Suit with Dupatta', cat: 2, mrp: 3999, sale: 2999, colors: [2, 12], sizes: 'S-XL', img: [4, 5], fabric: 'Georgette', care: HAND, sold: 41, desc: 'A fluid georgette straight suit with delicate neckline work and a matching printed dupatta.' },
-  { name: 'Floral Cotton A-Line Dress', cat: 3, mrp: 2299, sale: 1599, colors: [8, 14, 4], sizes: 'XS-XXL', img: [6, 7], fabric: 'Cotton', care: MACHINE, sold: 63, isNew: true, desc: 'An A-line dress in a soft floral print with a smocked back and pockets. Wears well with juttis or sneakers.' },
-  { name: 'Ethnic Print Maxi Dress', cat: 3, mrp: 2999, sale: 2199, colors: [15, 9], sizes: 'S-XXL', img: [7, 6], fabric: 'Viscose crepe', care: HAND, sold: 71, featured: true, desc: 'A full-length maxi in a traditional paisley print with a tie waist and flutter sleeves.' },
-  { name: 'Tiered Cotton Midi Dress', cat: 3, mrp: 2499, sale: 1799, colors: [10, 11], sizes: 'S-XL', img: [6, 7], fabric: 'Cotton voile', care: MACHINE, sold: 35, desc: 'A tiered midi dress in airy cotton voile with a gentle gather and three-quarter sleeves.' },
-  { name: 'Linen Co-ord Set', cat: 4, mrp: 3299, sale: 2499, colors: [5, 11, 6], sizes: 'XS-XXL', img: [8, 1], fabric: 'Linen blend', care: MACHINE, sold: 57, isNew: true, desc: 'A relaxed linen blend top and trouser set in earthy shades. Mix and match the pieces or wear them together.' },
-  { name: 'Printed Kurta and Pants Co-ord', cat: 4, mrp: 2799, sale: 2099, colors: [7, 2], sizes: 'S-XXL', img: [8, 2], fabric: 'Cotton', care: MACHINE, sold: 66, featured: true, desc: 'A straight kurta with matching cigarette pants in a small geometric print. Office friendly, festival ready.' },
-  { name: 'Block Print Shirt and Palazzo Set', cat: 4, mrp: 3499, sale: 2599, colors: [10, 15], sizes: 'S-XL', img: [8, 3], fabric: 'Cotton linen', care: MACHINE, sold: 29, desc: 'A collared block print shirt with wide palazzos. Breathable and made for long summer days.' },
-  { name: 'Kanjivaram Silk Saree', cat: 5, mrp: 12999, sale: 9499, colors: [1, 3, 13], sizes: 'FREE', img: [9, 10], fabric: 'Pure silk', care: 'Dry clean only. Store folded in a muslin cloth and refold every few months.', sold: 38, featured: true, festive: true, desc: 'A traditional Kanjivaram weave with a rich zari border and a contrast pallu. Comes with an unstitched blouse piece.' },
-  { name: 'Chanderi Cotton Silk Saree', cat: 5, mrp: 4999, sale: 3699, colors: [4, 14, 10], sizes: 'FREE', img: [9, 11], fabric: 'Chanderi cotton silk', care: 'Dry clean recommended. Dry in shade.', sold: 52, isNew: true, desc: 'Lightweight Chanderi with a subtle sheen and a woven buti body. Drapes beautifully and weighs almost nothing.' },
-  { name: 'Linen Handloom Saree', cat: 5, mrp: 3999, sale: 2999, colors: [5, 15], sizes: 'FREE', img: [9, 1], fabric: 'Handloom linen', care: 'Gentle hand wash in cold water. Dry in shade. Iron while slightly damp.', sold: 44, desc: 'A handloom linen saree with a temple-border pallu. Crisp, cool and easy to carry in warm weather.' },
-  { name: 'Zari Work Festive Kurta Set', cat: 6, mrp: 6999, sale: 5299, colors: [1, 13], sizes: 'S-XXL', img: [10, 11], fabric: 'Silk blend', care: HAND, sold: 59, festive: true, featured: true, desc: 'A festive kurta, churidar and dupatta set with zari work on the yoke and borders. Lined for comfort.' },
-  { name: 'Velvet Anarkali Gown', cat: 6, mrp: 8499, sale: 6499, colors: [2, 3], sizes: 'S-XL', img: [11, 10], fabric: 'Velvet', care: 'Dry clean only. Store hanging.', sold: 33, festive: true, desc: 'A floor-length velvet anarkali with antique gold embroidery. Statement winter wear for receptions and weddings.' },
-  { name: 'Sequin Palazzo Festive Set', cat: 6, mrp: 5999, sale: 4499, colors: [4, 6], sizes: 'XS-XXL', img: [10, 5], fabric: 'Georgette with sequins', care: 'Dry clean only. Do not iron on the sequins.', sold: 47, festive: true, isNew: true, desc: 'A sequinned short kurta with flared palazzos and a sheer dupatta. Made to catch the light at evening events.' },
-  { name: 'Daily Wear Cotton Kurti', cat: 7, mrp: 999, sale: 699, colors: [7, 15, 10], sizes: 'XS-XXL', img: [1, 3], fabric: 'Cotton', care: MACHINE, sold: 210, desc: 'Our everyday kurti. Soft cotton, a simple cut and a print that hides the day. Stocked in every size.' },
-  { name: 'Printed Rayon Kurti with Pants', cat: 7, mrp: 1799, sale: 1299, colors: [9, 8], sizes: 'S-XXL', img: [3, 2], fabric: 'Rayon', care: MACHINE, sold: 120, desc: 'A rayon kurti and matching pants in a small floral print. Light, wrinkle resistant and easy to wash.' },
-  { name: 'Soft Cotton Straight Kurti', cat: 7, mrp: 1299, sale: 899, colors: [5, 14], sizes: 'XS-XXL', img: [1, 2], fabric: 'Cotton', care: MACHINE, sold: 150, isNew: true, desc: 'A straight kurti in washed cotton with a mandarin collar and a pocket. Gets softer with every wash.' },
-  { name: 'Kundan Jhumka Earrings', cat: 8, mrp: 1299, sale: 849, colors: [13, 1], sizes: 'FREE', img: [12], fabric: 'Brass with kundan stones', care: JEWEL, sold: 96, featured: true, desc: 'Handcrafted jhumkas with kundan stones and pearl drops. Lightweight enough for a full day of wear.' },
-  { name: 'Oxidised Silver Necklace Set', cat: 8, mrp: 1999, sale: 1399, colors: [6, 13], sizes: 'FREE', img: [12], fabric: 'Oxidised alloy', care: JEWEL, sold: 61, festive: true, desc: 'A statement oxidised necklace with matching earrings. Pairs well with cotton kurtis and handloom sarees.' },
-  { name: 'Beaded Potli Bag', cat: 8, mrp: 1499, sale: 999, colors: [1, 3], sizes: 'FREE', img: [12], fabric: 'Silk with beadwork', care: JEWEL, sold: 48, isNew: true, desc: 'A drawstring potli in dupion silk with hand beadwork, roomy enough for a phone, keys and lipstick.' },
+  { name: 'Jaipur Block Print Cotton Kurti', cat: 1, mrp: 1499, sale: 999, colors: [10, 15, 7], sizes: 'XS-XXL', img: [102, 109], fabric: 'Pure cotton', care: MACHINE, sold: 142, featured: true, desc: 'A breezy straight kurti hand block printed by artisans in Jaipur, with a relaxed fit and side slits for easy movement.' },
+  { name: 'Chikankari Straight Kurti', cat: 1, mrp: 2199, sale: 1699, colors: [5, 8, 14], sizes: 'S-XXL', img: [103, 108], fabric: 'Cotton mulmul', care: HAND, sold: 98, isNew: true, desc: 'Delicate Lucknowi chikankari embroidery on soft mulmul. Light enough for summer afternoons, polished enough for lunch dates.' },
+  { name: 'Anarkali Flared Kurti with Embroidery', cat: 1, mrp: 2999, sale: 2299, colors: [1, 2], sizes: 'S-XXL', img: [110, 109], fabric: 'Rayon blend', care: HAND, sold: 76, featured: true, desc: 'A flowing anarkali silhouette with tonal thread embroidery at the yoke and a graceful flare from the waist.' },
+  { name: 'Banarasi Silk Salwar Suit Set', cat: 2, mrp: 5499, sale: 4299, colors: [3, 1], sizes: 'S-XL', img: [107, 101], fabric: 'Banarasi silk blend', care: HAND, sold: 54, festive: true, desc: 'A three-piece suit in woven Banarasi silk blend with a contrast dupatta, made for weddings and family functions.' },
+  { name: 'Cotton Palazzo Suit Set', cat: 2, mrp: 2799, sale: 1999, colors: [4, 11, 9], sizes: 'XS-XXL', img: [108, 103], fabric: 'Cotton', care: MACHINE, sold: 88, isNew: true, desc: 'Printed kurta, wide-leg palazzo and a soft cotton dupatta. An easy set you can wear all day.' },
+  { name: 'Georgette Straight Suit with Dupatta', cat: 2, mrp: 3999, sale: 2999, colors: [2, 12], sizes: 'S-XL', img: [109, 102], fabric: 'Georgette', care: HAND, sold: 41, desc: 'A fluid georgette straight suit with delicate neckline work and a matching printed dupatta.' },
+  { name: 'Floral Cotton A-Line Dress', cat: 3, mrp: 2299, sale: 1599, colors: [8, 14, 4], sizes: 'XS-XXL', img: [109, 110], fabric: 'Cotton', care: MACHINE, sold: 63, isNew: true, desc: 'An A-line dress in a soft floral print with a smocked back and pockets. Wears well with juttis or sneakers.' },
+  { name: 'Ethnic Print Maxi Dress', cat: 3, mrp: 2999, sale: 2199, colors: [15, 9], sizes: 'S-XXL', img: [110, 109], fabric: 'Viscose crepe', care: HAND, sold: 71, featured: true, desc: 'A full-length maxi in a traditional paisley print with a tie waist and flutter sleeves.' },
+  { name: 'Tiered Cotton Midi Dress', cat: 3, mrp: 2499, sale: 1799, colors: [10, 11], sizes: 'S-XL', img: [101, 109], fabric: 'Cotton voile', care: MACHINE, sold: 35, desc: 'A tiered midi dress in airy cotton voile with a gentle gather and three-quarter sleeves.' },
+  { name: 'Linen Co-ord Set', cat: 4, mrp: 3299, sale: 2499, colors: [5, 11, 6], sizes: 'XS-XXL', img: [108, 103], fabric: 'Linen blend', care: MACHINE, sold: 57, isNew: true, desc: 'A relaxed linen blend top and trouser set in earthy shades. Mix and match the pieces or wear them together.' },
+  { name: 'Printed Kurta and Pants Co-ord', cat: 4, mrp: 2799, sale: 2099, colors: [7, 2], sizes: 'S-XXL', img: [102, 107], fabric: 'Cotton', care: MACHINE, sold: 66, featured: true, desc: 'A straight kurta with matching cigarette pants in a small geometric print. Office friendly, festival ready.' },
+  { name: 'Block Print Shirt and Palazzo Set', cat: 4, mrp: 3499, sale: 2599, colors: [10, 15], sizes: 'S-XL', img: [101, 108], fabric: 'Cotton linen', care: MACHINE, sold: 29, desc: 'A collared block print shirt with wide palazzos. Breathable and made for long summer days.' },
+  { name: 'Kanjivaram Silk Saree', cat: 5, mrp: 12999, sale: 9499, colors: [1, 3, 13], sizes: 'FREE', img: [115, 113], fabric: 'Pure silk', care: 'Dry clean only. Store folded in a muslin cloth and refold every few months.', sold: 38, featured: true, festive: true, desc: 'A traditional Kanjivaram weave with a rich zari border and a contrast pallu. Comes with an unstitched blouse piece.' },
+  { name: 'Chanderi Cotton Silk Saree', cat: 5, mrp: 4999, sale: 3699, colors: [4, 14, 10], sizes: 'FREE', img: [111, 112], fabric: 'Chanderi cotton silk', care: 'Dry clean recommended. Dry in shade.', sold: 52, isNew: true, desc: 'Lightweight Chanderi with a subtle sheen and a woven buti body. Drapes beautifully and weighs almost nothing.' },
+  { name: 'Linen Handloom Saree', cat: 5, mrp: 3999, sale: 2999, colors: [5, 15], sizes: 'FREE', img: [116, 111], fabric: 'Handloom linen', care: 'Gentle hand wash in cold water. Dry in shade. Iron while slightly damp.', sold: 44, desc: 'A handloom linen saree with a temple-border pallu. Crisp, cool and easy to carry in warm weather.' },
+  { name: 'Zari Work Festive Kurta Set', cat: 6, mrp: 6999, sale: 5299, colors: [1, 13], sizes: 'S-XXL', img: [104, 107], fabric: 'Silk blend', care: HAND, sold: 59, festive: true, featured: true, desc: 'A festive kurta, churidar and dupatta set with zari work on the yoke and borders. Lined for comfort.' },
+  { name: 'Velvet Anarkali Gown', cat: 6, mrp: 8499, sale: 6499, colors: [2, 3], sizes: 'S-XL', img: [110, 105], fabric: 'Velvet', care: 'Dry clean only. Store hanging.', sold: 33, festive: true, desc: 'A floor-length velvet anarkali with antique gold embroidery. Statement winter wear for receptions and weddings.' },
+  { name: 'Sequin Palazzo Festive Set', cat: 6, mrp: 5999, sale: 4499, colors: [4, 6], sizes: 'XS-XXL', img: [106, 110], fabric: 'Georgette with sequins', care: 'Dry clean only. Do not iron on the sequins.', sold: 47, festive: true, isNew: true, desc: 'A sequinned short kurta with flared palazzos and a sheer dupatta. Made to catch the light at evening events.' },
+  { name: 'Daily Wear Cotton Kurti', cat: 7, mrp: 999, sale: 699, colors: [7, 15, 10], sizes: 'XS-XXL', img: [103, 109], fabric: 'Cotton', care: MACHINE, sold: 210, desc: 'Our everyday kurti. Soft cotton, a simple cut and a print that hides the day. Stocked in every size.' },
+  { name: 'Printed Rayon Kurti with Pants', cat: 7, mrp: 1799, sale: 1299, colors: [9, 8], sizes: 'S-XXL', img: [102, 108], fabric: 'Rayon', care: MACHINE, sold: 120, desc: 'A rayon kurti and matching pants in a small floral print. Light, wrinkle resistant and easy to wash.' },
+  { name: 'Soft Cotton Straight Kurti', cat: 7, mrp: 1299, sale: 899, colors: [5, 14], sizes: 'XS-XXL', img: [101, 107], fabric: 'Cotton', care: MACHINE, sold: 150, isNew: true, desc: 'A straight kurti in washed cotton with a mandarin collar and a pocket. Gets softer with every wash.' },
+  { name: 'Banarasi Silk Royal Blue Saree', cat: 5, mrp: 7999, sale: 5999, colors: [2, 13], sizes: 'FREE', img: [113, 115], fabric: 'Banarasi silk', care: 'Dry clean only. Store folded in a muslin cloth.', sold: 58, featured: true, festive: true, desc: 'A royal blue Banarasi silk saree with a wide silver zari border and pallu. Comes with an unstitched blouse piece.' },
+  { name: 'Organza Embroidered Party Saree', cat: 5, mrp: 6499, sale: 4799, colors: [12, 1], sizes: 'FREE', img: [114, 112], fabric: 'Organza', care: 'Dry clean only. Do not wring.', sold: 44, isNew: true, desc: 'A sheer organza saree with scattered embroidery and a scalloped border. Light, graceful and made for evenings.' },
+  { name: 'Black Sequin Stripe Saree', cat: 5, mrp: 4999, sale: 3499, colors: [6, 13], sizes: 'FREE', img: [116, 114], fabric: 'Georgette with sequins', care: 'Dry clean only. Do not iron on the sequins.', sold: 37, isNew: true, desc: 'A black georgette saree with a sequin stripe pallu and a contrast border. Easy to drape, striking to wear.' },
 ]
 
 export interface CatalogVariant {
@@ -238,7 +236,7 @@ function buildProducts(): CatalogProduct[] {
       newArrival: !!s.isNew,
       soldCount: s.sold,
       createdAt: new Date(CATALOG_EPOCH - (SEEDS.length - id) * 3 * DAY).toISOString(),
-      images: s.img.map((n, k) => ({ id: id * 10 + k, url: `/placeholders/product-${n}.svg`, altText: `${s.name} - view ${k + 1}`, primary: k === 0, sortOrder: k })),
+      images: s.img.map((n, k) => ({ id: id * 10 + k, url: n >= 101 ? `/placeholders/look-${n - 100}.jpg` : `/placeholders/product-${n}.svg`, altText: `${s.name} - view ${k + 1}`, primary: k === 0, sortOrder: k })),
       colorIds: s.colors,
       variants,
     }
@@ -326,8 +324,8 @@ export const HERO_BANNERS: SeedBanner[] = [
     subtitle: 'Discover timeless Indian ethnic wear, thoughtfully curated for every occasion.',
     cta1Url: '/shop',
     cta2Url: '/shop?sort=newest',
-    imageUrl: '/placeholders/hero-1.svg',
-    mobileImageUrl: '/placeholders/hero-mobile.svg',
+    imageUrl: '/placeholders/hero-1.jpg',
+    mobileImageUrl: '/placeholders/hero-mobile.jpg',
     textPosition: 'LEFT',
   },
   {
@@ -337,8 +335,8 @@ export const HERO_BANNERS: SeedBanner[] = [
     subtitle: 'Kanjivaram, Chanderi and linen sarees woven by master artisans.',
     cta1Url: '/shop?category=sarees',
     cta2Url: '/shop?category=sarees&sort=popular',
-    imageUrl: '/placeholders/hero-2.svg',
-    mobileImageUrl: '/placeholders/hero-mobile.svg',
+    imageUrl: '/placeholders/hero-2.jpg',
+    mobileImageUrl: '/placeholders/hero-mobile.jpg',
     textPosition: 'CENTER',
   },
 ]
@@ -353,7 +351,7 @@ export const FESTIVE_BANNERS: SeedBanner[] = [
     cta1Url: '/shop?category=festive-collection',
     cta2Label: 'Explore Collection',
     cta2Url: '/shop?sort=popular',
-    imageUrl: '/placeholders/festive.svg',
+    imageUrl: '/placeholders/festive.jpg',
     textPosition: 'LEFT',
   },
 ]
@@ -366,7 +364,7 @@ export const PROMO_BANNERS: SeedBanner[] = [
     subtitle: 'Use code SAVE10 for 10% off your first order.',
     cta1Label: 'Shop Now',
     cta1Url: '/shop',
-    imageUrl: '/placeholders/promo.svg',
+    imageUrl: '/placeholders/promo.jpg',
     textPosition: 'LEFT',
   },
 ]
@@ -381,9 +379,9 @@ export interface SeedCollection {
 }
 
 export const COLLECTIONS: SeedCollection[] = [
-  { id: 1, name: 'Wedding Edit', slug: 'wedding-edit', description: 'Silks, zari and statement sets for the wedding season.', imageUrl: '/placeholders/collection-1.svg', productIds: [13, 4, 16, 17, 14, 22] },
-  { id: 2, name: 'Everyday Essentials', slug: 'everyday-essentials', description: 'Soft, easy pieces you will reach for every morning.', imageUrl: '/placeholders/collection-2.svg', productIds: [19, 20, 21, 5, 10, 11] },
-  { id: 3, name: 'Summer Cottons', slug: 'summer-cottons', description: 'Light cottons and linens that stay cool in the heat.', imageUrl: '/placeholders/collection-3.svg', productIds: [1, 7, 8, 9, 15, 2] },
+  { id: 1, name: 'Wedding Edit', slug: 'wedding-edit', description: 'Silks, zari and statement sets for the wedding season.', imageUrl: '/placeholders/collection-1.jpg', productIds: [13, 4, 16, 17, 14, 22] },
+  { id: 2, name: 'Everyday Essentials', slug: 'everyday-essentials', description: 'Soft, easy pieces you will reach for every morning.', imageUrl: '/placeholders/collection-2.jpg', productIds: [19, 20, 21, 5, 10, 11] },
+  { id: 3, name: 'Summer Cottons', slug: 'summer-cottons', description: 'Light cottons and linens that stay cool in the heat.', imageUrl: '/placeholders/collection-3.jpg', productIds: [1, 7, 8, 9, 15, 2] },
 ]
 
 export const TESTIMONIALS: SeedTestimonial[] = [

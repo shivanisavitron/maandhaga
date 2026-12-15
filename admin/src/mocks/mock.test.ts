@@ -55,7 +55,7 @@ describe('seed data', () => {
   it('is internally consistent: order totals, ledger, refunds, dates', () => {
     const db = getDb()
     expect(db.products).toHaveLength(24)
-    expect(db.categories.filter((c) => !c.parentId)).toHaveLength(8)
+    expect(db.categories.filter((c) => !c.parentId)).toHaveLength(7)
     expect(db.orders.length).toBeGreaterThanOrEqual(45)
     const now = Date.now() + 60_000
     for (const { order } of db.orders) {
@@ -134,7 +134,7 @@ describe('session restore', () => {
 describe('every area answers with data', () => {
   it('lists catalogue, orders, customers and operations', async () => {
     await signIn(SUPER)
-    expect((await categoriesApi.list()).length).toBe(10)
+    expect((await categoriesApi.list()).length).toBe(9)
     expect((await sizesApi.list()).length).toBe(8)
     expect((await colorsApi.list()).length).toBeGreaterThanOrEqual(15)
     const products = await productsApi.list({ page: 0, size: 100 })

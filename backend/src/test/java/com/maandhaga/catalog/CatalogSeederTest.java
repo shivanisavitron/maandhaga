@@ -94,7 +94,7 @@ class CatalogSeederTest extends AbstractCatalogTest {
             assertThat(images).as(p.getName() + " images").hasSizeBetween(2, 3);
             assertThat(images.stream().filter(ProductImage::isPrimary)).hasSize(1);
             for (ProductImage image : images) {
-                assertThat(image.getUrl()).matches("/placeholders/product-([1-9]|1[0-2])\\.svg");
+                assertThat(image.getUrl()).matches("/placeholders/(product-([1-9]|1[0-2])\\.svg|look-([1-9]|1[0-9]|2[0-2])\\.jpg)");
                 String file = image.getUrl().substring("/placeholders/".length());
                 assertThat(new ClassPathResource("static/placeholders/" + file).exists())
                         .as(file + " exists").isTrue();
@@ -112,7 +112,7 @@ class CatalogSeederTest extends AbstractCatalogTest {
         assertThat(festive).isBetween(3, 12);
         for (Category c : categoryRepository.findByParentIsNullOrderBySortOrderAscNameAsc()) {
             if (c.getSlug().equals("kurtis")) {
-                assertThat(c.getImageUrl()).isEqualTo("/placeholders/category-kurtis.svg");
+                assertThat(c.getImageUrl()).isEqualTo("/placeholders/category-kurtis.jpg");
             }
         }
     }

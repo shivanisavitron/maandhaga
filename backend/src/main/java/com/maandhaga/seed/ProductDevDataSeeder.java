@@ -33,7 +33,7 @@ import com.maandhaga.util.SkuGenerator;
 import com.maandhaga.util.SlugUtil;
 
 /**
- * Development sample catalog: about 24 products over the 8 seeded categories with sizes, colours, stock,
+ * Development sample catalog: about 24 products over the seeded categories with sizes, colours, stock,
  * placeholder images, flags and sold counts. Runs only in the {@code dev} profile, after Flyway (an
  * ApplicationRunner starts after the context, hence the migrations, is ready) and before other dev seeders
  * (collections need products). Idempotent per product slug: existing products are never touched or duplicated.
@@ -52,91 +52,89 @@ public class ProductDevDataSeeder implements ApplicationRunner {
             + "and perfume contact.";
     private static final String DELICATE_CARE = "Hand wash separately in cold water with mild detergent. Do not wring. "
             + "Dry in shade. Iron on low heat.";
-    private static final String JEWELLERY_CARE = "Keep away from water, perfume and moisture. Store in the pouch "
-            + "provided. Wipe gently with a soft dry cloth.";
 
     private static final String[] KURTI_SIZES = {"XS", "S", "M", "L", "XL", "XXL"};
     private static final String[] SET_SIZES = {"S", "M", "L", "XL"};
     private static final String[] FREE = {"FREE"};
 
-    /** flags: F featured, N new arrival, V festive. imgs are numbers of /placeholders/product-N.svg (1..12). */
+    /** flags: F featured, N new arrival, V festive. imgs are numbers of /placeholders/product-N.svg (1..12), or 101..116 for the real photos /placeholders/look-N.jpg. */
     private record Seed(String name, String category, int mrp, int sale, String fabric, String care, String flags,
             int sold, int[] imgs, String[] sizes, String[] colors, String description) {
     }
 
     private static final List<Seed> SEEDS = List.of(
             new Seed("Jaipur Block Print Cotton Kurti", "kurtis", 1499, 999, "Pure cotton", COTTON_CARE, "F", 120,
-                    new int[] {1, 2, 3}, KURTI_SIZES, new String[] {"Mustard", "Teal"},
+                    new int[] {102, 109}, KURTI_SIZES, new String[] {"Mustard", "Teal"},
                     "A breezy straight-cut kurti hand block printed in Jaipur, with a relaxed fit for long days."),
             new Seed("Chikankari Straight Kurti", "kurtis", 2299, 1699, "Cotton blend", DELICATE_CARE, "N", 95,
-                    new int[] {3, 1}, KURTI_SIZES, new String[] {"Ivory", "Peach"},
+                    new int[] {103, 108}, KURTI_SIZES, new String[] {"Ivory", "Peach"},
                     "Fine chikankari embroidery on a soft cotton blend, finished with delicate buttons at the neck."),
             new Seed("Anarkali Embroidered Kurti", "kurtis", 2799, 1999, "Rayon", DELICATE_CARE, "", 80,
-                    new int[] {2, 1, 3}, KURTI_SIZES, new String[] {"Maroon", "Navy"},
+                    new int[] {110, 109}, KURTI_SIZES, new String[] {"Maroon", "Navy"},
                     "A flowing anarkali kurti with tonal thread embroidery on the yoke and cuffs."),
             new Seed("Cotton Straight Suit Set", "ethnic-suits", 2999, 2199, "Cotton", COTTON_CARE, "N", 60,
-                    new int[] {4, 5}, SET_SIZES, new String[] {"Green", "Pink"},
+                    new int[] {107, 101}, SET_SIZES, new String[] {"Green", "Pink"},
                     "Three-piece straight suit set with a printed kurta, matching bottom and a soft mul dupatta."),
             new Seed("Palazzo Suit with Dupatta", "ethnic-suits", 3499, 2599, "Rayon blend", DELICATE_CARE, "F", 70,
-                    new int[] {5, 4}, SET_SIZES, new String[] {"Navy", "Peach"},
+                    new int[] {108, 103}, SET_SIZES, new String[] {"Navy", "Peach"},
                     "A kurta, wide-leg palazzo and dupatta set that moves beautifully and packs light."),
             new Seed("Silk Blend Salwar Suit", "ethnic-suits", 4499, 3299, "Silk blend", SILK_CARE, "V", 40,
-                    new int[] {4, 5, 10}, SET_SIZES, new String[] {"Maroon", "Gold"},
+                    new int[] {109, 102}, SET_SIZES, new String[] {"Maroon", "Gold"},
                     "A richly woven silk blend salwar suit with a contrast border dupatta for festive evenings."),
             new Seed("Ethnic Maxi Dress", "dresses", 2999, 2199, "Cotton", COTTON_CARE, "N", 55,
-                    new int[] {7, 6}, SET_SIZES, new String[] {"Olive", "Navy"},
+                    new int[] {109, 110}, SET_SIZES, new String[] {"Olive", "Navy"},
                     "A floor-length ethnic maxi with a tiered skirt and side pockets, easy to dress up or down."),
             new Seed("Block Print A-line Dress", "dresses", 2499, 1799, "Cotton", COTTON_CARE, "", 35,
-                    new int[] {6, 7}, SET_SIZES, new String[] {"Pink", "Blue"},
+                    new int[] {110, 109}, SET_SIZES, new String[] {"Pink", "Blue"},
                     "An A-line dress in hand block printed cotton with three-quarter sleeves."),
             new Seed("Indo-Western Fusion Dress", "dresses", 3299, 2499, "Crepe", DELICATE_CARE, "F", 30,
-                    new int[] {6, 7, 8}, SET_SIZES, new String[] {"Black", "Teal"},
+                    new int[] {101, 109}, SET_SIZES, new String[] {"Black", "Teal"},
                     "A fusion dress with an asymmetric hem and traditional embroidered neckline."),
             new Seed("Kurta Palazzo Co-ord Set", "co-ord-sets", 3199, 2399, "Cotton linen", COTTON_CARE, "N", 50,
-                    new int[] {8, 3}, SET_SIZES, new String[] {"Beige", "Lavender"},
+                    new int[] {108, 103}, SET_SIZES, new String[] {"Beige", "Lavender"},
                     "A matching kurta and palazzo co-ord in a cool cotton linen weave."),
             new Seed("Printed Co-ord Set", "co-ord-sets", 2699, 1899, "Rayon", DELICATE_CARE, "", 45,
-                    new int[] {8, 2}, SET_SIZES, new String[] {"Yellow", "Teal"},
+                    new int[] {102, 107}, SET_SIZES, new String[] {"Yellow", "Teal"},
                     "A playful printed co-ord set: a short kurta with straight pants, ready for brunch or work."),
             new Seed("Embroidered Festive Co-ord", "co-ord-sets", 4999, 3799, "Chanderi", SILK_CARE, "FV", 25,
-                    new int[] {8, 10}, SET_SIZES, new String[] {"Gold", "Maroon"},
+                    new int[] {101, 108}, SET_SIZES, new String[] {"Gold", "Maroon"},
                     "A chanderi co-ord with zari buttis and a gently flared kurta, made for celebrations."),
             new Seed("Banarasi Silk Saree", "sarees", 8999, 6499, "Banarasi silk", SILK_CARE, "V", 28,
-                    new int[] {9, 10}, FREE, new String[] {"Maroon", "Gold", "Green"},
+                    new int[] {115, 113}, FREE, new String[] {"Maroon", "Gold", "Green"},
                     "A handwoven Banarasi silk saree with a rich zari pallu and a matching blouse piece."),
             new Seed("Chanderi Cotton Saree", "sarees", 4499, 3299, "Chanderi cotton", DELICATE_CARE, "F", 33,
-                    new int[] {9, 11}, FREE, new String[] {"Peach", "Teal"},
+                    new int[] {111, 112}, FREE, new String[] {"Peach", "Teal"},
                     "A lightweight chanderi cotton saree with a subtle sheen and a woven border."),
             new Seed("Linen Saree with Zari Border", "sarees", 3999, 2899, "Linen", DELICATE_CARE, "N", 22,
-                    new int[] {9, 9}, FREE, new String[] {"Beige", "Navy"},
+                    new int[] {116, 111}, FREE, new String[] {"Beige", "Navy"},
                     "A crisp linen saree finished with a slim zari border; an easy drape for the office."),
             new Seed("Zari Festive Kurta Set", "festive-collection", 5999, 4499, "Silk blend", SILK_CARE, "FV", 62,
-                    new int[] {10, 11}, SET_SIZES, new String[] {"Maroon", "Mustard"},
+                    new int[] {104, 107}, SET_SIZES, new String[] {"Maroon", "Mustard"},
                     "A festive kurta set with zari work, a tailored fit and a coordinated dupatta."),
             new Seed("Embroidered Festive Anarkali", "festive-collection", 7499, 5499, "Georgette", SILK_CARE, "V", 48,
-                    new int[] {11, 10}, SET_SIZES, new String[] {"Navy", "Red"},
+                    new int[] {110, 105}, SET_SIZES, new String[] {"Navy", "Red"},
                     "A floor-skimming georgette anarkali with sequin and thread embroidery."),
             new Seed("Brocade Lehenga Set", "festive-collection", 12999, 9499, "Brocade", SILK_CARE, "NV", 15,
-                    new int[] {11, 10, 9}, SET_SIZES, new String[] {"Red", "Gold"},
+                    new int[] {106, 110}, SET_SIZES, new String[] {"Red", "Gold"},
                     "A brocade lehenga with an embroidered blouse and net dupatta for weddings and receptions."),
             new Seed("Everyday Cotton Kurti", "everyday-ethnic-wear", 999, 699, "Cotton", COTTON_CARE, "", 210,
-                    new int[] {1, 3}, KURTI_SIZES, new String[] {"Blue", "Grey", "White"},
+                    new int[] {103, 109}, KURTI_SIZES, new String[] {"Blue", "Grey", "White"},
                     "A simple, comfortable cotton kurti that washes well and wears even better."),
             new Seed("Daily Wear Cotton Suit", "everyday-ethnic-wear", 1799, 1299, "Cotton", COTTON_CARE, "", 150,
-                    new int[] {4, 5}, SET_SIZES, new String[] {"Green", "Pink"},
+                    new int[] {102, 108}, SET_SIZES, new String[] {"Green", "Pink"},
                     "A no-fuss cotton suit set for everyday wear, with a soft dupatta."),
             new Seed("Soft Cotton Straight Kurti", "everyday-ethnic-wear", 1299, 899, "Cotton", COTTON_CARE, "N", 130,
-                    new int[] {3, 1, 2}, KURTI_SIZES, new String[] {"Peach", "Beige"},
+                    new int[] {101, 107}, KURTI_SIZES, new String[] {"Peach", "Beige"},
                     "A soft straight kurti with side slits and a neat round neck."),
-            new Seed("Oxidised Silver Jhumka Earrings", "accessories-jewellery", 799, 549, "Oxidised alloy",
-                    JEWELLERY_CARE, "", 180, new int[] {12, 12}, FREE, new String[] {"Grey", "Gold"},
-                    "Lightweight oxidised jhumkas with a handcrafted finish, the perfect pair for kurtis."),
-            new Seed("Kundan Choker Necklace Set", "accessories-jewellery", 2499, 1799, "Brass with kundan",
-                    JEWELLERY_CARE, "FV", 70, new int[] {12, 12, 12}, FREE, new String[] {"Gold"},
-                    "A kundan choker with matching earrings, set in gold-tone brass."),
-            new Seed("Beaded Embroidered Potli Bag", "accessories-jewellery", 1299, 899, "Silk with beadwork",
-                    JEWELLERY_CARE, "N", 40, new int[] {12, 12}, FREE, new String[] {"Maroon", "Gold"},
-                    "A hand-embroidered potli with a drawstring closure and a detachable wrist loop."));
+            new Seed("Banarasi Silk Royal Blue Saree", "sarees", 7999, 5999, "Banarasi silk", SILK_CARE, "FV", 58,
+                    new int[] {113, 115}, FREE, new String[] {"Navy", "Gold"},
+                    "A royal blue Banarasi silk saree with a wide silver zari border and pallu, with a blouse piece."),
+            new Seed("Organza Embroidered Party Saree", "sarees", 6499, 4799, "Organza", DELICATE_CARE, "N", 44,
+                    new int[] {114, 112}, FREE, new String[] {"Maroon", "Gold"},
+                    "A sheer organza saree with scattered embroidery and a scalloped border, made for evenings."),
+            new Seed("Black Sequin Stripe Saree", "sarees", 4999, 3499, "Georgette with sequins", DELICATE_CARE, "N", 37,
+                    new int[] {116, 114}, FREE, new String[] {"Black", "Gold"},
+                    "A black georgette saree with a sequin stripe pallu and a contrast border."));
 
     /** Per-product stock of the first variants (index in SEEDS); later variants get the default formula. */
     private static final Map<Integer, int[]> STOCK_OVERRIDES = Map.of(
@@ -194,7 +192,7 @@ public class ProductDevDataSeeder implements ApplicationRunner {
     private void fillCategoryImages() {
         for (Category c : categoryRepository.findAllByOrderBySortOrderAscNameAsc()) {
             if (c.getImageUrl() == null || c.getImageUrl().isBlank()) {
-                c.setImageUrl("/placeholders/category-" + c.getSlug() + ".svg");
+                c.setImageUrl("/placeholders/category-" + c.getSlug() + ".jpg");
                 categoryRepository.save(c);
             }
         }
@@ -231,7 +229,8 @@ public class ProductDevDataSeeder implements ApplicationRunner {
         for (int k = 0; k < s.imgs().length; k++) {
             ProductImage image = new ProductImage();
             image.setProduct(p);
-            image.setUrl("/placeholders/product-" + s.imgs()[k] + ".svg");
+            int img = s.imgs()[k];
+            image.setUrl(img >= 101 ? "/placeholders/look-" + (img - 100) + ".jpg" : "/placeholders/product-" + img + ".svg");
             image.setAltText(s.name() + " - view " + (k + 1));
             image.setSortOrder(k);
             image.setPrimary(k == 0);

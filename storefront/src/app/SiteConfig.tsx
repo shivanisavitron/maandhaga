@@ -59,7 +59,7 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
     setNonce((n) => n + 1)
   }, [])
   const value = useMemo(() => ({ config, status, retry }), [config, status, retry])
-  const favicon = mediaUrl(config.brand.faviconUrl) ?? '/favicon.svg'
+  const favicon = mediaUrl(config.brand.faviconUrl) ?? '/favicon.png'
 
   return (
     <SiteConfigContext.Provider value={value}>

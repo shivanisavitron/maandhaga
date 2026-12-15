@@ -166,7 +166,8 @@ class MigrationsTest extends AbstractSchemaTest {
     void seedTopLevelCategories() {
         List<String> names = jdbc.queryForList("select name from categories where parent_id is null order by sort_order", String.class);
         assertThat(names).containsSubsequence("Kurtis", "Ethnic Suits", "Dresses", "Co-ord Sets", "Sarees",
-                "Festive Collection", "Everyday Ethnic Wear", "Accessories & Jewellery");
+                "Festive Collection", "Everyday Ethnic Wear");
+        assertThat(names).doesNotContain("Accessories & Jewellery");
     }
 
     @Test

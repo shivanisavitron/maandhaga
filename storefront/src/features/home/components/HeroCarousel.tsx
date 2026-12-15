@@ -5,19 +5,25 @@ import type { Banner } from '../../../types/catalog'
 import { cn } from '../../../utils/cn'
 import { isSafeHref, mediaUrl } from '../../../utils/url'
 
-const INTERVAL_MS = 6500
+const INTERVAL_MS = 2000
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-const POSITION = { LEFT: 'justify-start text-left', CENTER: 'justify-center text-center', RIGHT: 'justify-end text-left' } as const
+/** Backgrounds of text slides (copy on the left, photos fade in from the right). */
+const GRADIENTS = [
+  'from-[#7b1e2b] via-[#a0522d] to-[#c9a24a]',
+  'from-[#1f4d3a] via-[#2f6b52] to-[#8fb08c]',
+  'from-[#3b2a5c] via-[#7a4a8a] to-[#d29ab5]',
+  'from-[#8c2a1a] via-[#c0572b] to-[#e2a64a]',
+] as const
 
 /** Call-to-action buttons come straight from the banner data (`cta1*`, `cta2*`); a CTA without label or safe URL is omitted. */
-export function BannerCtas({ banner, className }: { banner: Banner; className?: string }) {
+export function BannerCtas({ banner, className, light }: { banner: Banner; className?: string; light?: boolean }) {
   const ctas = [
-    { label: banner.cta1Label, url: banner.cta1Url, style: 'btn-primary' },
-    { label: banner.cta2Label, url: banner.cta2Url, style: 'btn-outline' },
+    { label: banner.cta1Label, url: banner.cta1Url, style: light ? 'btn-light' : 'btn-primary' },
+    { label: banner.cta2Label, url: banner.cta2Url, style: light ? 'btn-outline border-white text-white hover:bg-white hover:text-charcoal' : 'btn-outline' },
   ].filter((c) => c.label && isSafeHref(c.url))
   if (ctas.length === 0) return null
   return (
@@ -61,12 +67,13 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
       onBlur={() => setPaused(false)}
       onKeyDown={onKeyDown}
     >
-      <div className="relative min-h-[28rem] sm:min-h-[32rem] lg:min-h-[38rem]">
+      <div className="relative h-56 sm:h-64 lg:h-[22rem]">
         {banners.map((b, i) => {
           const active = i === index
           const desktop = mediaUrl(b.imageUrl)
           const mobile = mediaUrl(b.mobileImageUrl)
           const Heading = i === 0 ? 'h1' : 'h2'
+          const hasText = Boolean(b.title || b.subtitle || (b.cta1Label && isSafeHref(b.cta1Url)) || (b.cta2Label && isSafeHref(b.cta2Url)))
           return (
             <div
               key={b.id}
@@ -75,27 +82,41 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
               aria-label={`${i + 1} of ${count}`}
               aria-hidden={!active}
               inert={!active}
-              className={cn('absolute inset-0 transition-opacity duration-700', active ? 'opacity-100' : 'pointer-events-none opacity-0')}
+              className={cn('absolute inset-0 transition-opacity duration-700 ease-in-out', active ? 'opacity-100' : 'pointer-events-none opacity-0')}
             >
+              {hasText ? <div aria-hidden className={cn('absolute inset-0 bg-gradient-to-r', GRADIENTS[i % GRADIENTS.length])} /> : null}
               <picture>
                 {mobile ? <source media="(max-width: 767px)" srcSet={mobile} /> : null}
                 <img
                   src={desktop}
-                  alt=""
-                  width={1600}
-                  height={760}
+                  alt={hasText ? '' : (b.title ?? 'Featured collection')}
+                  width={1902}
+                  height={352}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className={cn(
+                    'absolute object-cover object-top transition-transform duration-[2400ms] ease-out',
+                    hasText
+                      ? 'inset-y-0 right-0 h-full w-[46%] [mask-image:linear-gradient(to_right,transparent,black_22%)] lg:w-[62%]'
+                      : 'inset-0 h-full w-full',
+                    active ? 'scale-105' : 'scale-100',
+                  )}
                 />
               </picture>
-              <div className={cn('container-page relative flex h-full items-center py-10', POSITION[b.textPosition ?? 'LEFT'])}>
-                <div className="max-w-lg bg-brand-white/90 p-6 sm:p-10">
-                  {b.title ? <Heading className="font-serif text-4xl leading-tight text-charcoal sm:text-5xl">{b.title}</Heading> : null}
-                  {b.subtitle ? <p className="mt-4 text-sm leading-relaxed text-charcoal sm:text-base">{b.subtitle}</p> : null}
-                  <BannerCtas banner={b} className={cn('mt-8', b.textPosition === 'CENTER' && 'justify-center')} />
+              {!hasText && isSafeHref(b.cta1Url) ? (
+                <SmartLink to={b.cta1Url} aria-label="Shop this collection" className="absolute inset-0" tabIndex={active ? 0 : -1}>
+                  <span className="sr-only">Shop this collection</span>
+                </SmartLink>
+              ) : null}
+              {hasText ? (
+                <div className="container-page relative flex h-full items-center">
+                  <div className="max-w-[58%] text-white lg:max-w-[38rem]">
+                    {b.title ? <Heading className="font-serif text-2xl uppercase leading-tight tracking-wide sm:text-4xl lg:text-5xl">{b.title}</Heading> : null}
+                    {b.subtitle ? <p className="mt-2 text-xs leading-relaxed text-white/90 sm:mt-3 sm:text-base lg:text-lg">{b.subtitle}</p> : null}
+                    <BannerCtas banner={b} light className="mt-3 sm:mt-6" />
+                  </div>
                 </div>
-              </div>
+              ) : null}
             </div>
           )
         })}
